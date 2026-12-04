@@ -3,12 +3,9 @@
 task_id: "{task_id}"
 role: qa
 by: "{nick}"
-main: "{main}"
-round: "{round}"
 qa_result: "{qa_result}"
 updated: "{now}"
 pm_version: "{pm_version}"
-scope: "{scope}"
 change_scope:
   changed: ["{file · section}"]
   may_affect: ["{page or component}"]
@@ -20,4 +17,4 @@ bugs:
 
 # {task_id} · QA · {nick}
 
-Your own words, in English: how you checked · anything out of scope you noticed (it does not fail the task) · one line per round.
+Your own words, in English: how you checked · anything out of scope you noticed (it does not fail the task) · one line per update.

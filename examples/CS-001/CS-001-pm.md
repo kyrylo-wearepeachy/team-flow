@@ -9,6 +9,7 @@ updated: "2026-01-12 16:05"
 type: "bug"
 devices: [mobile]
 title: "[Product] Make Add to cart red on mobile"
+branch: "CS-001-red-mobile-cart-button"
 page: "Product"
 url: "https://demo-shop.example/product"
 design: "—"
@@ -23,12 +24,24 @@ kit: "https://github.com/kyrylo-wearepeachy/team-flow"
 
 # CS-001 · PM · pm1
 
-**What the client wants:** on phones the Add to cart button is black; it should be red like on desktop, and a bit bigger.
+## Request
 
-**What the agent found:** AC1 — `css/style.css:103`, `.btn-primary { background: #111 }` inside the mobile media query overrides the red accent. AC2 — `css/style.css:104` sets no height; the button is about 44px.
+Client, 2026-01-12: "On phones the Add to cart button is black, it should be red like on desktop." 2026-01-13: "And a bit bigger, please."
 
-**Suggested approach (not binding):** drop the background override on line 103; set the mobile height next to it.
+## Code per acceptance criterion
 
-**Materials:** `IMG_4821.png` — phone screenshot of the product page, black button, cropped at the bottom.
+- AC1 — `css/style.css:103` — `.btn-primary { background: #111 }` in the mobile query overrides the red accent.
+- AC2 — `css/style.css:104` — no height set; the button is about 44px.
 
-**Versions:** v1 — AC1. v2 — the client asked for a bigger button: AC2 added.
+## Solution steps
+
+1. Drop the background override in `css/style.css:103`, so the red accent shows on mobile (AC1).
+2. Set the mobile button height next to it, in the same query (AC2).
+
+## Materials
+
+- `IMG_4821.png` — phone screenshot of the product page, black button.
+
+## Versions
+
+- v2 — the client asked for a bigger button: AC2 added.

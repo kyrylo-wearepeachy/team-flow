@@ -3,17 +3,15 @@
 task_id: "CS-001"
 role: "dev"
 by: "dev1"
-main: "yes"
-round: "2"
 dev_status: "ready_for_qa"
 updated: "2026-01-13 09:20"
 pm_version: "2"
-scope: "all"
 items:
   AC1: { state: "done", ref: "css/style.css:103" }
   AC2: { state: "done", ref: "css/style.css:104" }
 commit: "main · 4f2a9c1"
-check_here: "https://preview.demo-shop.example/product"
+preview:
+  - "https://preview.demo-shop.example/product"
 run: "shopify theme dev, then open the product page"
 ---
 

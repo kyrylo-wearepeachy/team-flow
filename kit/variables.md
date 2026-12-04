@@ -10,7 +10,6 @@ Values are here, nowhere else.
 | --- | --- |
 | `{kit_repo}` | `https://github.com/kyrylo-wearepeachy/team-flow` |
 | `{mcp_url}` | `https://team-flow-mcp.teamflowkit.workers.dev/mcp` |
-| `{hub_url}` | `https://team-flow-hub.teamflowkit.workers.dev` — the team's file space: guide, files, private links, support |
 
 ## Person — source: `AGENTS.md` (template [templates/agents-block.md](templates/agents-block.md))
 
@@ -20,8 +19,8 @@ Values are here, nowhere else.
 | `{nick}` | the person's short name for file names |
 | `{rules}` | where the rules are read from: `team-flow MCP` or `{kit_repo}` |
 | `{report}` | path of the project report, default `project.md` |
-| `{tasks}` | path of the tasks folder, default `tasks/` |
-| `{code}` | path of the site code, or `—` |
+| `{tasks}` | local folder of this project's task files, where you write your own file before it is attached to the tracker; default `tasks/`. Never the tracker itself: that is `{task_storage}` |
+| `{code}` | local path where you read or change the site code (e.g. your clone, or a local copy of the repository); `—` only if you read it through the code host |
 
 ## Project — source: the YAML block of `{report}` (template [templates/project.md](templates/project.md))
 
@@ -29,9 +28,10 @@ Values are here, nowhere else.
 | --- | --- |
 | `{project}` | project name |
 | `{task_prefix}` | letters of task IDs, e.g. `CS` |
-| `{repository}` | code repository URL, or `—` |
+| `{repository}` | the shared code repository everyone reads (its URL, or the place the user names for it), or `—`. Never your local clone: that is `{code}` |
 | `{site}` | live site URL, or `—` |
 | `{preview}` | preview URL, or `—` |
+| `{preview_link}` | how to build the preview link of one page of a task: a pattern with `{path}` (the page path, e.g. `/pages/about-us`) and any part the project needs (e.g. `{branch}`, a theme ID); default `{preview}{path}`; `—` if there is no preview |
 | `{admin}` | admin URL (link only), or `—` |
 | `{task_storage}` | task tracker list URL (e.g. ClickUp), or `—` |
 | `{project_links}` | where the team keeps this block for everyone, once: a link to a pinned tracker task or the list description; or `—` (then the card is passed by hand once) |
@@ -48,11 +48,12 @@ These links live in one shared place, `{project_links}`. Nothing copies them: th
 | `{type}` | `bug` · `change` · `content` · `new_feature` |
 | `{devices}` | list of `all` · `desktop` · `tablet` · `mobile` |
 | `{title}` | `[Page] what to do`, up to 8 words |
+| `{branch}` | the branch name the PM proposes for the task, `{task_id}-short-name`; the developer creates it |
 | `{page}` · `{url}` · `{design}` | page name, page URL, design link (or `—`) |
 | `AC1`, `AC2`, … | acceptance criteria: each one checkable result; numbers never change or get reused |
 | `{depends_on}` | task IDs this one waits for, e.g. `[CS-003]`, or `[]` |
 
-Lists (`devices`, `depends_on`, `removed`, `scope` when not `all`) are YAML lists — `[mobile, tablet]` — never quoted strings.
+Lists (`devices`, `depends_on`, `removed`) are YAML lists — `[mobile, tablet]` — never quoted strings.
 
 Every other file of the task copies `{task_id}` and `{pm_version}` from the PM file.
 
@@ -60,12 +61,10 @@ Every other file of the task copies `{task_id}` and `{pm_version}` from the PM f
 
 | Variable | Meaning |
 | --- | --- |
-| `{main}` | `yes` for the first person on a role, `no` for anyone who joins later |
-| `{round}` | 1, +1 on every new round, same file |
 | `{dev_status}` | `ready_for_qa` · `blocked` |
 | `{qa_result}` | `passed` · `failed` · `blocked` |
-| `{scope}` | `all`, or the acceptance criteria you take, e.g. `[AC1, AC3]` |
-| `{now}` | the time you write, `YYYY-MM-DD HH:MM` |
+| `{now}` | the time you write, `YYYY-MM-DD HH:MM`, US Eastern time (America/New_York), no zone label; client message times too |
+| `{preview link}` | dev file only: one link per page the task changed, built from `preview_link` in `{report}`, so anyone opens the result without asking; `—` if there is no preview (then the text says where to look) |
 | `{run}` | developers only, in the dev file: how to run the site for development — a local command or short steps, no secrets. Take it from an earlier dev file of the project if there is one. |
 | `{dev_state}` | a developer's acceptance criterion: `done` (needs `{ref}`) · `not_done` · `blocked` (both need `{why}`). |
 | `{qa_state}` | a QA acceptance criterion: `pass` (needs `{where}` and `{evidence}`) · `fail` (needs a bug number) · `no_access` (needs `{why}`) |
@@ -75,7 +74,7 @@ Every other file of the task copies `{task_id}` and `{pm_version}` from the PM f
 | `{evidence}` | a screenshot file name, or a few words of what you saw |
 | `{commit}` | `branch · hash` once the developer committed, or `—` |
 
-Rules for `{qa_result}`: `passed` only if every item in scope is `pass`; any `fail` → `failed`; any `no_access` → `blocked`.
+Rules for `{qa_result}`: `passed` only if every item is `pass`; any `fail` → `failed`; any `no_access` → `blocked`.
 
 Values: one line each. A acceptance criterion is a checkable result in up to 10 words. Explanations go below the YAML block, never into it.
 
@@ -88,21 +87,8 @@ Values: one line each. A acceptance criterion is a checkable result in up to 10 
 | your file (main) | `{tasks}/{task_id}/{task_id}-{role}.md` |
 | your file (joined later) | `{tasks}/{task_id}/{task_id}-{role}-{nick}.md` |
 | media | `{tasks}/{task_id}/media/{task_id}-short-name.png` (a file the user adds keeps its name) |
-| branch name (suggested) | `{task_id}-short-name` |
+| branch name (suggested) | `{branch}` from the story: `{task_id}-short-name` |
 | commit message (suggested) | `{task_id}: what changed` — the developer commits; agents never commit or push |
-| History entry | see below |
-
-### History entry
-
-One per task file you write, at the end of History in `{report}`, never edited later:
-
-```text
-### {now} · {task_id} · {role} · round {round} · PM v{pm_version}
-Task:    {title}
-Done:    what you did, one or two lines (PM: what the client asked · developer: what changed and where · QA: what was checked and the result)
-Content: what it came from: client message (date, a few words), files, design links
-Links:   commit, tracker task, related tasks ("continues {task_id}")
-```
 
 ### Optional, later
 

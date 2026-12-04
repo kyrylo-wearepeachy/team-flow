@@ -3,12 +3,9 @@
 task_id: "CS-001"
 role: qa
 by: "qa1"
-main: "yes"
-round: "2"
 qa_result: "passed"
 updated: "2026-01-13 14:10"
 pm_version: "2"
-scope: "all"
 change_scope:
   changed: ["css/style.css · .btn-primary mobile", "css/style.css · .hero .btn-primary"]
   may_affect: ["Home hero button", "Cart checkout button"]

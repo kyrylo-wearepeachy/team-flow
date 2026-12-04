@@ -8,8 +8,6 @@
 
 **Why:** the whole history of a task is in one place. No searching through chats, no asking again.
 
-**Team hub:** [team-flow-hub.teamflowkit.workers.dev](https://team-flow-hub.teamflowkit.workers.dev) — the guide, a shared file space with private links, and Support.
-
 > **AI agent reading this:** to explain it, use the short text above. To set it up, follow [kit/START.md](kit/START.md).
 
 ## Get started
@@ -43,7 +41,7 @@ The agent offers this itself. To do it yourself, add the team-flow MCP server:
 
 ```text
 AGENTS.md       your role, your nick, where the rules are
-project.md      the project links and your own History
+project.md      the project links
 tasks/CS-001/   the task's files: yours and the ones others pass you
 ```
 
@@ -56,9 +54,9 @@ Claude and Gemini also get a one-line `CLAUDE.md` or `GEMINI.md` that points to 
 | 1 | PM | `CS-001-pm.md` — the story | what to do, acceptance criteria (`AC1`, `AC2`…), where it lives in the code, a suggested approach |
 | 2 | Developer | `CS-001-dev.md` | per criterion: done (with `file:line`) or blocked (with why); the suggested commit message |
 | 3 | QA | `CS-001-qa.md` | what changed, and per criterion: pass (with evidence), fail (with a bug) or no access |
-| back | Developer, QA | same files | a new round updates the same file and adds one line about the round |
+| back | Developer, QA | same files | an update changes the same file and adds one line about it |
 
-Every file starts with a short YAML table — the same shape for everyone — and below it each person writes in their own words. A second developer or QA on the task adds their own file (`CS-001-dev-<nick>.md`). Each person also keeps a short History in `project.md`, so a year later anyone can find what was done, when and from what.
+Every file starts with a short YAML table — the same shape for everyone — and below it each person writes in their own words. A second developer or QA on the task adds their own file (`CS-001-dev-<nick>.md`).
 
 A finished example is in [examples/](examples/).
 
@@ -79,30 +77,16 @@ With team-flow connected, each step is a ready command in your agent (in Claude 
 | Anyone | `task_draft` | a quick task file from a sentence, a link or a screenshot |
 | Anyone | `find_cause` | the likely cause of a problem, from the page, the design and the code |
 | Anyone | `handoff` | you are done: what to pass on, and to whom |
-| Anyone | `validate_task_file` | check your file before you pass it on |
-| Anyone | `share_text` | save a log or a note as a private link for a task file |
-| Anyone | `suggest_change` · `send_feedback` | propose a change to team-flow and send it to the kit owner |
-
-## Team hub
-
-[team-flow-hub.teamflowkit.workers.dev](https://team-flow-hub.teamflowkit.workers.dev)
-
-- **Guide** — what team-flow is, how to install it, what to ask your agent.
-- **Files** — folders, uploads up to 10 MB, quick text files, a link for each file.
-- **Private links** — not listed anywhere, only the link opens the file, gone after 1, 7 or 30 days. Agents use them for screenshots and logs in task files.
-- **Trash** — things wait 7 days, or you delete them now. Everything moves to Trash after 30 days.
-- **Support** — questions and ideas go to the kit owner. Agents can send them too (`send_feedback`).
-
-No passwords, keys or private client data in the hub.
+| Anyone | `suggest_change` | draft a change to team-flow for the kit owner |
 
 ## What is inside
 
 ```text
 kit/
 ├── START.md        setup, and what to do at the start of every session
-├── RULES.md        how every role works: files, hand-off, writing, history, never
+├── RULES.md        how every role works: files, hand-off, writing, never
 ├── variables.md    every {variable}: its meaning, allowed values and the one place its value lives
-├── actions.md      task draft, find the cause, visual check, responsive view, share content
+├── actions.md      task draft, find the cause, visual check, responsive view
 ├── roles/          pm.md · dev.md · qa.md — the steps of each role
 └── templates/      pm.md · dev.md · qa.md · project.md · agents-block.md
 examples/           one finished task, for reference
@@ -112,8 +96,8 @@ Change a value in one place (`variables.md` or a template) and every agent picks
 
 ## Good to know
 
-- **Early version.** Tested only on a demo site so far. Tell us what breaks: Support in the hub, or ask your agent to `send_feedback`.
+- **Early version.** Tested only on a demo site so far. Tell the kit owner what breaks (your agent can draft it: `suggest_change`).
 - **The story is the source.** Its "Suggested approach" is only a hint: the developer decides. A developer's "done" is a claim; only QA confirms it.
 - **Files move** through a connected task tracker (e.g. ClickUp) when you ask your agent to attach them, or by hand. Nothing syncs on its own.
 - **The agent reads by default.** It writes only your own team-flow files and shows a short summary. It asks for a yes before code changes and anything outside your computer, and it never commits, pushes or posts on its own.
-- **Free.** The server and the hub run on free plans; nothing to buy.
+- **Free.** The server runs on a free plan; nothing to buy.
