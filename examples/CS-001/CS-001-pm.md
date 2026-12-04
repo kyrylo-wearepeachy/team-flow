@@ -9,7 +9,7 @@ updated: "2026-01-12 16:05"
 type: "bug"
 devices: [mobile]
 title: "[Product] Make Add to cart red on mobile"
-branch: "CS-001-red-mobile-cart-button"
+branch: "dev/fix/CS-001-red-mobile-cart-button"
 page: "Product"
 url: "https://demo-shop.example/product"
 design: "—"

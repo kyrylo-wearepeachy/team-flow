@@ -48,7 +48,7 @@ These links live in one shared place, `{project_links}`. Nothing copies them: th
 | `{type}` | `bug` · `change` · `content` · `new_feature` |
 | `{devices}` | list of `all` · `desktop` · `tablet` · `mobile` |
 | `{title}` | `[Page] what to do`, up to 8 words |
-| `{branch}` | the branch name the PM proposes for the task, `{task_id}-short-name`; the developer creates it |
+| `{branch}` | the branch name the PM proposes for the task, by Git Flow: `dev/fix/{task_id}-short-name` for a `bug`, `dev/feature/{task_id}-short-name` for any other type, `hotfix/{task_id}-short-name` only for an urgent fix of the live site. The developer creates it: `dev/*` from the active `release/*` branch (from `main/live` if there is none), `hotfix/*` from `main/live` |
 | `{page}` · `{url}` · `{design}` | page name, page URL, design link (or `—`) |
 | `AC1`, `AC2`, … | acceptance criteria: each one checkable result; numbers never change or get reused |
 | `{depends_on}` | task IDs this one waits for, e.g. `[CS-003]`, or `[]` |
@@ -63,7 +63,7 @@ Every other file of the task copies `{task_id}` and `{pm_version}` from the PM f
 | --- | --- |
 | `{dev_status}` | `ready_for_qa` · `blocked` |
 | `{qa_result}` | `passed` · `failed` · `blocked` |
-| `{now}` | the time you write, `YYYY-MM-DD HH:MM`, US Eastern time (America/New_York), no zone label; client message times too |
+| `{now}` | the time you write, `YYYY-MM-DD HH:MM`, US Eastern time (America/New_York), no zone label; client message times too. Read it from the computer's clock: `TZ=America/New_York date "+%Y-%m-%d %H:%M"`. If you cannot run that, ask the developer for the time; never guess it. |
 | `{preview link}` | dev file only: one link per page the task changed, built from `preview_link` in `{report}`, so anyone opens the result without asking; `—` if there is no preview (then the text says where to look) |
 | `{run}` | developers only, in the dev file: how to run the site for development — a local command or short steps, no secrets. Take it from an earlier dev file of the project if there is one. |
 | `{dev_state}` | a developer's acceptance criterion: `done` (needs `{ref}`) · `not_done` · `blocked` (both need `{why}`). |
@@ -87,7 +87,7 @@ Values: one line each. A acceptance criterion is a checkable result in up to 10 
 | your file (main) | `{tasks}/{task_id}/{task_id}-{role}.md` |
 | your file (joined later) | `{tasks}/{task_id}/{task_id}-{role}-{nick}.md` |
 | media | `{tasks}/{task_id}/media/{task_id}-short-name.png` (a file the user adds keeps its name) |
-| branch name (suggested) | `{branch}` from the story: `{task_id}-short-name` |
+| branch name (suggested) | `{branch}` from the story, e.g. `dev/fix/{task_id}-short-name` |
 | commit message (suggested) | `{task_id}: what changed` — the developer commits; agents never commit or push |
 
 ### Optional, later
