@@ -30,7 +30,7 @@ At the start of a session, and before you work on a task, read the recent change
 ## Passing files on
 
 1. **Default — the task tracker (e.g. ClickUp).** Read task files from the task there. When the user asks in their own words to pass the file on or attach it, check your file, then attach your file to the task. Attaching needs the tracker connected with write access; offer that once at setup.
-   The comment or message with it is one or two lines: which file is attached, the result (e.g. ready for QA, 6 of 7 pass), and the preview links. Never the commit message, code or YAML: the developer gets the commit message in chat and in the Dev file.
+   The comment or message with it is in English, one or two lines: which file is attached, the result (e.g. ready for QA, 6 of 7 pass), and the preview links. Never the commit message, code or YAML: the developer gets the commit message in chat and in the Dev file.
 2. **Plan B — no tracker connected.** Check your file, then tell the user which file to pass and to whom, and give a ready two-line message to send with it.
 
 **Status in the tracker.** Change it only when the user tells you to pass the task on, and only to a status from `statuses` in `{report}`: PM hand-off → `new`; Dev starts, on the user's word → `dev`; Dev hand-off → `qa`; QA `failed` → `dev`; QA `passed` → `done`; QA `blocked` → no change. No status for that step (`—`) → leave it and tell the user which to set.
