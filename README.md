@@ -45,14 +45,14 @@ project.md      the project links
 tasks/CS-001/   the task's files: yours and the ones others pass you
 ```
 
-Claude and Gemini also get a one-line `CLAUDE.md` or `GEMINI.md` that points to `AGENTS.md`. If your project already has its own folders for tasks or code, the agent uses them instead of creating new ones. The rules themselves are not copied: they are read fresh every session.
+Claude also gets a one-line `CLAUDE.md` that points to `AGENTS.md`; Codex and Antigravity read `AGENTS.md` themselves. If your project already has its own folders for tasks or code, the agent uses them instead of creating new ones. The rules themselves are not copied: they are read fresh every session.
 
 ## How a task moves
 
 | Step | Who | File | What is in it |
 | --- | --- | --- | --- |
-| 1 | PM | `CS-001-pm.md` — the story | what to do, acceptance criteria (`AC1`, `AC2`…), where it lives in the code, a suggested approach |
-| 2 | Developer | `CS-001-dev.md` | per criterion: done (with `file:line`) or blocked (with why); the suggested commit message |
+| 1 | PM | `CS-001-pm.md` — the story | what to do, acceptance criteria (`AC1`, `AC2`…), where it lives in the code, the solution steps the developer follows, a branch name |
+| 2 | Developer | `CS-001-dev.md` | asks you to create the branch first; per criterion: done (with `file:line`) or blocked (with why); preview links of the changed pages; the suggested commit message |
 | 3 | QA | `CS-001-qa.md` | what changed, and per criterion: pass (with evidence), fail (with a bug) or no access |
 | back | Developer, QA | same files | an update changes the same file and adds one line about it |
 
@@ -97,7 +97,7 @@ Change a value in one place (`variables.md` or a template) and every agent picks
 ## Good to know
 
 - **Early version.** Tested only on a demo site so far. Tell the kit owner what breaks (your agent can draft it: `suggest_change`).
-- **The story is the source.** Its "Suggested approach" is only a hint: the developer decides. A developer's "done" is a claim; only QA confirms it.
+- **The story is the source.** The developer follows its solution steps; to do it another way, they say why and ask for a yes first. A developer's "done" is a claim; only QA confirms it.
 - **Files move** through a connected task tracker (e.g. ClickUp) when you ask your agent to attach them, or by hand. Nothing syncs on its own.
 - **The agent reads by default.** It writes only your own team-flow files and shows a short summary. It asks for a yes before code changes and anything outside your computer, and it never commits, pushes or posts on its own.
 - **Free.** The server runs on a free plan; nothing to buy.
