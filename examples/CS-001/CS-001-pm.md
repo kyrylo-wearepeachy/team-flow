@@ -10,6 +10,7 @@ type: "bug"
 devices: [mobile]
 title: "[Product] Make Add to cart red on mobile"
 branch: "dev/fix/CS-001-red-mobile-cart-button"
+due: "—"
 page: "Product"
 url: "https://demo-shop.example/product"
 design: "—"
@@ -19,7 +20,6 @@ acceptance_criteria:
 removed: []
 depends_on: []
 project_links: "https://app.clickup.com/t/0000"
-kit: "https://github.com/kyrylo-wearepeachy/team-flow"
 ---
 
 # CS-001 · PM · pm1

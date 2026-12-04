@@ -10,6 +10,7 @@ type: "{type}"
 devices: ["{devices}"]
 title: "{title}"
 branch: "{branch}"
+due: "{due}"
 page: "{page}"
 url: "{url}"
 design: "{design}"
@@ -18,7 +19,6 @@ acceptance_criteria:
 removed: []
 depends_on: []
 project_links: "{project_links}"
-kit: "{kit_repo}"
 ---
 
 # {task_id} · PM · {nick}

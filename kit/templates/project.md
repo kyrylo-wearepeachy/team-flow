@@ -7,6 +7,8 @@ preview: "{preview}"
 preview_link: "{preview_link}"
 admin: "{admin}"
 task_storage: "{task_storage}"
+task_space: "{task_space}"
+statuses: "{statuses}"
 project_links: "{project_links}"
 ---
 

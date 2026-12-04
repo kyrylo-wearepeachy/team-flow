@@ -101,3 +101,4 @@ Change a value in one place (`variables.md` or a template) and every agent picks
 - **Files move** through a connected task tracker (e.g. ClickUp) when you ask your agent to attach them, or by hand. Nothing syncs on its own.
 - **The agent reads by default.** It writes only your own team-flow files and shows a short summary. It asks for a yes before code changes and anything outside your computer, and it never commits, pushes or posts on its own.
 - **Free.** The server runs on a free plan; nothing to buy.
+- **To remove it,** ask your agent to remove team-flow: it shows the few files it added and removes them on your yes. Your task files stay unless you say otherwise.

@@ -34,9 +34,11 @@ Values are here, nowhere else.
 | `{preview_link}` | how to build the preview link of one page of a task: a pattern with `{path}` (the page path, e.g. `/pages/about-us`) and any part the project needs (e.g. `{branch}`, a theme ID); default `{preview}{path}`; `—` if there is no preview |
 | `{admin}` | admin URL (link only), or `—` |
 | `{task_storage}` | task tracker list URL (e.g. ClickUp), or `—` |
+| `{task_space}` | the tracker's space (or project) that holds that list, or `—` |
+| `{statuses}` | which of the list's own statuses each step uses: `new: to do · dev: in progress · qa: in review · done: complete` (the tracker's names, as written there). One status may serve two steps; a step with none is `—`. `—` if there is no tracker |
 | `{project_links}` | where the team keeps this block for everyone, once: a link to a pinned tracker task or the list description; or `—` (then the card is passed by hand once) |
 
-These links live in one shared place, `{project_links}`. Nothing copies them: the story only links `{project_links}` and `kit: {kit_repo}`, so a newcomer with one task file opens it and has every current link. If it is `—`, the agent does not ask about it.
+These links live in one shared place, `{project_links}`. Nothing copies them: the story only links `{project_links}`, so a newcomer with one task file opens it and has every current link. If it is `—`, the agent does not ask about it.
 
 ## Task — source: the YAML block of the story (the PM file) (template [templates/pm.md](templates/pm.md))
 
@@ -48,6 +50,7 @@ These links live in one shared place, `{project_links}`. Nothing copies them: th
 | `{type}` | `bug` · `change` · `content` · `new_feature` |
 | `{devices}` | list of `all` · `desktop` · `tablet` · `mobile` |
 | `{title}` | `[Page] what to do`, up to 8 words |
+| `{due}` | the deadline, `YYYY-MM-DD`, from the client or the PM, or `—` |
 | `{branch}` | the branch name the PM proposes for the task, by Git Flow: `dev/fix/{task_id}-short-name` for a `bug`, `dev/feature/{task_id}-short-name` for any other type, `hotfix/{task_id}-short-name` only for an urgent fix of the live site. The developer creates it: `dev/*` from the active `release/*` branch (from `main/live` if there is none), `hotfix/*` from `main/live` |
 | `{page}` · `{url}` · `{design}` | page name, page URL, design link (or `—`) |
 | `AC1`, `AC2`, … | acceptance criteria: each one checkable result; numbers never change or get reused |

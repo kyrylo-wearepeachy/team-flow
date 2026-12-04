@@ -29,8 +29,8 @@ If the user named their role, add one short paragraph: what they will do, and fr
 
 Someone new comes to fix one thing and has only a task file (or a link to the task). Then:
 
-1. Read the story of the task (the PM file). It links `project_links` (open it for every project link, if set) and `kit` (where these rules are). That is all a PM or QA needs. A developer also finds how to run the site (`run`) in the task's dev file, or in an earlier dev file of the project; if there is none, ask.
-2. Read the rules from `kit` (or the team-flow MCP), then set up as below — the project facts come from the story, so ask only for role and nick.
+1. Read the story of the task (the PM file). It links `project_links` (open it for every project link, if set). That is all a PM or QA needs. A developer also finds how to run the site (`run`) in the task's dev file, or in an earlier dev file of the project; if there is none, ask.
+2. Read the rules (the team-flow MCP, or `{kit_repo}`), then set up as below — the project facts come from the story, so ask only for role and nick.
 3. Gather the task context ([actions.md](actions.md) → Task context) and tell the user in a few lines: what to do, where (links), how to start (for a developer: `run`), and what is open.
 
 ## Already set up?
@@ -48,7 +48,7 @@ If the current folder has an `AGENTS.md` with a team-flow block (`# team-flow`, 
    - **A code repository** (it has `.git` and the site code) → this is the only case you ask, once: set up in the parent folder instead? Say why: here, the team-flow files would show up in the site's git.
    - **Map what already exists.** If this folder already has its own structure — a local folder of tasks or tickets, the site code in `src/`, `theme/` or elsewhere — point "Paths" at those folders (step 7) instead of creating new ones. Map folders only. The task tracker and the shared repository are not paths: they go into `{report}` as `task_storage` and `repository`.
    - **Never write into the project's existing files.** The report is always a new file of its own: `project.md`, or `team-flow.md` if a `project.md` that is not a team-flow report already exists. Existing notes, readmes and docs stay untouched; you may read them for project facts. The only existing files you may change are `AGENTS.md`, `CLAUDE.md` and `GEMINI.md`, by adding a separate `## team-flow` section at the end.
-5. **Project facts.** If the user gave a task file of this project, open the `project_links` its story links, if set: that is the team's shared data. For what is still missing, ask once, in one message: project name, the task prefix (always put your proposal in the question, ready to confirm, e.g. "Task prefix: `CS`?": the prefix the task tracker already uses, else letters from the project name), site URL, preview URL and how a preview link of one page is built (if not just preview URL + page path), admin URL (as a link only), code repository URL, where tasks live (e.g. a ClickUp list). Unknown → `—`. Never invent.
+5. **Project facts.** If the user gave a task file of this project, open the `project_links` its story links, if set: that is the team's shared data. For what is still missing, ask once, in one message: project name, the task prefix (always put your proposal in the question, ready to confirm, e.g. "Task prefix: `CS`?": the prefix the task tracker already uses, else letters from the project name), site URL, preview URL and how a preview link of one page is built (if not just preview URL + page path), admin URL (as a link only), code repository URL, where tasks live: the tracker's space and list (e.g. a ClickUp list). If the tracker is connected, read that list's statuses and propose which one each step uses (new task, in development, in QA, done), ready to confirm; if not, ask for them. Unknown → `—`. Never invent.
 6. **Connectors.** Ask once, in one message, which of these are connected or the user will connect, with one line each on why. Show only the rows for this role:
 
    | Connector | Why | PM | Dev and other specialists | QA |
@@ -81,3 +81,11 @@ If the current folder has an `AGENTS.md` with a team-flow block (`# team-flow`, 
 Nothing to do: every session reads the rules from the place named in "Rules", so changes reach everyone by themselves.
 
 If the rules cannot be read: the team-flow MCP down → read them from `{kit_repo}` instead. Both unreachable → work read-only: read, analyse and answer, but write nothing, and tell the user why.
+
+## Remove team-flow
+
+When the user asks to remove team-flow from this folder:
+
+1. Show what you will remove and wait for the yes: `{report}`; the `## team-flow` section of `AGENTS.md` (the whole file if team-flow created it); the `@AGENTS.md` line of `CLAUDE.md` (the whole file if that was its only line). `{tasks}` is the task history: it stays unless the user says to delete it.
+2. After the yes, remove them and change nothing else. Site code and the task tracker are not touched: cards and attached files stay.
+3. The team-flow MCP connection is the user's setting: tell them the one step (`claude mcp remove team-flow`, `codex mcp remove team-flow`, or Settings → Connectors in an app) and run it only on their word.
