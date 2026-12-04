@@ -96,7 +96,7 @@ Change a value in one place (`variables.md` or a template) and every agent picks
 
 ## Good to know
 
-- **Early version.** Tested only on a demo site so far. Tell the kit owner what breaks (your agent can draft it: `suggest_change`).
+- **Ideas and fixes.** To change a rule or report what does not fit your work, ask your agent to draft it (`suggest_change`) and send it to the kit owner.
 - **The story is the source.** The developer follows its solution steps; to do it another way, they say why and ask for a yes first. A developer's "done" is a claim; only QA confirms it.
 - **Files move** through a connected task tracker (e.g. ClickUp) when you ask your agent to attach them, or by hand. Nothing syncs on its own.
 - **The agent reads by default.** It writes only your own team-flow files and shows a short summary. It asks for a yes before code changes and anything outside your computer, and it never commits, pushes or posts on its own.
